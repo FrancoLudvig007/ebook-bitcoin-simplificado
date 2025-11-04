@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bitcoin Simplificado - Um Ebook Anarcocapitalista para Iniciantes</title>
+  <meta name="description" content="Aprenda Bitcoin do ABSOLUTO ZERO. Ebook sem censura para quem quer apreder sobre o maior ativo da atualidade. De R$199,90 por R$49,90!">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Bitcoin Simplificado - Um Ebook Anarcocapitalista para Iniciantes" />
+  <meta property="og:description" content="Ninguém pode tirar de você aquilo que eles não sabem que você possui. Liberdade financeira real." />
+  <meta property="og:image" content="capa.jpg" />
+  <meta property="og:url" content="https://seu-site.com/bitcoin-simplificado" />
+  
+  <!-- Google Fonts: Orbitron (cyberpunk) + Inter (clean) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --btc-yellow: #f2a900;
+      --btc-black: #0a0a0a;
+      --btc-dark: #111;
+      --text-light: #f5f5f5;
+      --glow-yellow: 0 0 20px rgba(242,169,0,0.6);
+      --glass-bg: rgba(20,20,20,0.45);
+      --glass-border: rgba(242,169,0,0.15);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--btc-black);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(242,169,0,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(242,169,0,0.08) 0%, transparent 50%);
+    }
+    
+    /* Glassmorphism Utility */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    
+    /* Header Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,30 L100,100 L0,100 Z" fill="%23f2a900" fill-opacity="0.05"/></svg>') bottom/cover no-repeat;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; }
+    .btc-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 5rem;
+      color: var(--btc-yellow);
+      text-shadow: var(--glow-yellow), 0 0 40px rgba(242,169,0,0.4);
+      margin-bottom: 0.5rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { text-shadow: var(--glow-yellow), 0 0 40px rgba(242,169,0,0.4); }
+      50% { text-shadow: 0 0 30px rgba(242,169,0,0.8), 0 0 60px rgba(242,169,0,0.5); }
+    }
+    .subtitle {
+      font-size: 1.4rem;
+      margin: 1.5rem 0;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+    .price {
+      font-size: 3.8rem;
+      font-weight: 900;
+      color: var(--btc-yellow);
+      margin: 1.5rem 0;
+      text-shadow: var(--glow-yellow);
+    }
+    .old-price {
+      font-size: 2rem;
+      text-decoration: line-through;
+      color: #666;
+      margin-left: 1rem;
+      opacity: 0.7;
+    }
+    .cta-button {
+      display: inline-block;
+      background: var(--btc-yellow);
+      color: var(--btc-black);
+      font-weight: 900;
+      font-size: 1.3rem;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      margin: 1.5rem 0.5rem;
+      transition: all 0.3s ease;
+      box-shadow: var(--glow-yellow), 0 10px 30px rgba(242,169,0,0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .cta-button:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 40px rgba(242,169,0,0.6), 0 15px 40px rgba(242,169,0,0.4);
+    }
+    .cta-secondary {
+      background: transparent;
+      border: 2px solid var(--btc-yellow);
+      color: var(--btc-yellow);
+    }
+    .guarantee {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 2rem 0;
+      font-size: 1.1rem;
+      color: var(--btc-yellow);
+    }
+    .badge {
+      background: rgba(242,169,0,0.2);
+      color: var(--btc-yellow);
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 0 0.5rem;
+      border: 1px solid var(--btc-yellow);
+      text-shadow: 0 0 10px rgba(0, 145, 242, 0.5);
+    }
+
+    /* Capa do Ebook */
+    .ebook-cover {
+      max-width: 320px;
+      margin: 2rem auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(242,169,0,0.4);
+      transition: transform 0.4s;
+    }
+    .ebook-cover:hover {
+      transform: scale(1.05);
+    }
+    .ebook-cover img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Seções */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      color: var(--btc-yellow);
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: var(--glow-yellow);
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      width: 100px;
+      height: 4px;
+      background: var(--btc-yellow);
+      display: block;
+      margin: 1rem auto;
+      border-radius: 2px;
+      box-shadow: var(--glow-yellow);
+    }
+
+    /* Problema */
+    .problem {
+      background: var(--btc-dark);
+    }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+    .problem-card {
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .problem-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--glow-yellow);
+    }
+    .problem-card h3 { 
+      color: var(--btc-yellow); 
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      text-shadow: 0 0 15px rgba(242,169,0,0.4);
+    }
+
+    /* Conteúdo */
+    .content {
+      background: var(--btc-black);
+    }
+    .chapters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+    .chapter {
+      padding: 1.8rem;
+      border-radius: 16px;
+      border-left: 6px solid var(--btc-yellow);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .chapter h3 {
+      color: var(--btc-yellow);
+      margin-bottom: 0.7rem;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(242,169,0,0.3);
+    }
+
+    /* Depoimentos */
+    .testimonials {
+      background: var(--btc-dark);
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .testimonial {
+      display: flex;
+      gap: 1rem;
+      padding: 1.8rem;
+      border-radius: 16px;
+      align-items: flex-start;
+    }
+    .testimonial img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--btc-yellow);
+      box-shadow: var(--glow-yellow);
+    }
+    .testimonial-content {
+      flex: 1;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 0.8rem;
+      line-height: 1.5;
+    }
+    .testimonial-author {
+      font-weight: 700;
+      color: var(--btc-yellow);
+      font-size: 1.1rem;
+      text-shadow: 0 0 8px rgba(242,169,0,0.4);
+    }
+
+    /* Edições */
+    .editions {
+      background: var(--btc-black);
+      text-align: center;
+    }
+    .edition-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .edition-card {
+      padding: 2.5rem;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: 0.4s;
+    }
+    .edition-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 0 50px rgba(242,169,0,0.5);
+    }
+    .edition-basic {
+      border: 2px solid var(--btc-yellow);
+    }
+    .edition-premium {
+      background: linear-gradient(135deg, rgba(242,169,0,0.15), rgba(242,169,0,0.05));
+      border: 2px solid var(--btc-yellow);
+      box-shadow: 0 0 30px rgba(242,169,0,0.3);
+    }
+    .edition-title {
+      font-size: 1.6rem;
+      color: var(--btc-yellow);
+      margin-bottom: 1rem;
+      font-weight: 900;
+    }
+    .edition-price {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--btc-yellow);
+      margin: 1rem 0;
+    }
+    .edition-old {
+      font-size: 1.4rem;
+      text-decoration: line-through;
+      color: #888;
+    }
+    .edition-features {
+      text-align: left;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .edition-features li {
+      margin: 0.6rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .edition-cta {
+      background: var(--btc-yellow);
+      color: var(--btc-black);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1.5rem;
+      box-shadow: var(--glow-yellow);
+    }
+
+    /* FAQ */
+    .faq {
+      background: var(--btc-dark);
+    }
+    .faq-item {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed rgba(242,169,0,0.2);
+    }
+    .faq-question {
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      color: var(--btc-yellow);
+    }
+    .faq-answer {
+      margin-top: 1rem;
+      display: none;
+      color: #ddd;
+      font-size: 0.95rem;
+    }
+    .faq-answer.active { display: block; animation: fadeIn 0.4s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* CTA Final */
+    .final-cta {
+      text-align: center;
+      background: linear-gradient(135deg, var(--btc-yellow), #d97706);
+      color: var(--btc-black);
+      padding: 7rem 2rem;
+      clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
+      margin-top: 3rem;
+    }
+    .final-cta .price { color: var(--btc-black); font-size: 4.5rem; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #000;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    footer a {
+      color: var(--btc-yellow);
+      text-decoration: none;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .btc-logo { font-size: 3.5rem; }
+      .price { font-size: 2.8rem; }
+      .section-title { font-size: 2.2rem; }
+      .hero { padding: 1.5rem; }
+      .edition-card { padding: 2rem; }
+    }
+    @media (max-width: 480px) {
+      .cta-button { display: block; margin: 1rem auto; width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="btc-logo">₿</div>
+      <h1 style="font-size: 3.8rem; margin-bottom: 1rem; font-family: 'Orbitron', sans-serif; color: var(--btc-yellow); text-shadow: var(--glow-yellow);">
+        BITCOIN SIMPLIFICADO
+      </h1>
+      <p class="subtitle">
+        <strong>Ninguém pode tirar de você aquilo que eles não sabem que você possui.</strong>
+      </p>
+      <p style="font-size: 1.2rem; margin: 1.5rem 0; opacity: 0.9; max-width: 800px; margin-left: auto; margin-right: auto;">
+        Descubra o ativo que te dá <strong>soberania financeira real</strong> — Sem intermediários, sem bancos, sem governo, resistente à censura.
+      </p>
+      
+      <div class="price">R$49,90<span class="old-price">R$199,90</span></div>
+      <span class="badge">75% OFF - OFERTA RELÂMPAGO</span>
+      
+      <a href="#edicoes" class="cta-button">QUERO MINHA CÓPIA AGORA</a>
+      
+      <div class="guarantee">
+        <span>🔒</span> Compra 100% Segura • Acesso Imediato após pagamento ser processado • Garantia de 7 Dias
+      </div>
+
+      <div class="ebook-cover">
+        <img src="capa.jpg" alt="Capa do Ebook Bitcoin Simplificado" />
+      </div>
+    </div>
+  </header>
+
+  <!-- PROBLEMA (SPIN: Situation + Problem) -->
+  <section class="problem" id="problema">
+    <h2 class="section-title">O Sistema Quer Te Manter como Escravo</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.1rem;">
+      Enquanto bancos e governos lucram com sua inflação e dinheiro sem lastro, <strong>o Bitcoin é sua saída</strong>. Mas 97% das pessoas nunca vão entender.
+    </p>
+    
+    <div class="problem-grid">
+      <div class="problem-card glass">
+        <h3>🛑 Inflação Devora Seu Poder de Compra</h3>
+        <p>O Real já perdeu mais de 80% do seu valor desde o Plano Real, o Dolar americano já perdeu mais de 95% do seu poder de compra desde o início do século passado!</p>
+      </div>
+      <div class="problem-card glass">
+        <h3>🚫 O Estado e os Bancos Te Controlam</h3>
+        <p>Congelam contas, cobram taxas, vigiam e rastreiam TUDO. Bitcoin ninguem controla, portanto não pode ser confiscado ou censurado.</p>
+      </div>
+      <div class="problem-card glass">
+        <h3>🤔 Medo do Desconhecido</h3>
+        <p>Blockchain? Criptografia? Mineração? Parece complicado? Mas não é.</p>
+      </div>
+      <div class="problem-card glass">
+        <h3>⚠️ Dinheiro Anti-Frágil</h3>
+        <p>O sistema financeiro atual foi programado para não ter lastro, diferente do antigo Padrão Ouro Americano que regia a politica monetária do ocidente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUÇÃO (SPIN: Implication + Need) -->
+  <section class="content">
+    <h2 class="section-title">Bitcoin Simplificado: Sua Chave para Aprender a ser LIVRE</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+      <strong>Resumido em 20 páginas de puro conteúdo e dando uma visão pragmática libertária</strong> do ABSOLUTO ZERO, em linguagem simples.
+    </p>
+    
+    <div class="chapters">
+      <div class="chapter glass">
+        <h3>Aprenda sobre o que é Bitcoin</h3>
+        <p>Breve história do seu surgimento, quem ou o que o criou e por que o criou.</p>
+      </div>
+      <div class="chapter glass">
+        <h3>Descubra o que é e como funciona uma Blockchain</h3>
+        <p>O Ecossistema onde o Bitcoin é executado.</p>
+      </div>
+      <div class="chapter glass">
+        <h3>Por qual motivo devemos nos preocupar em acumular Bitcoins desde já</h3>
+        <p>Aprenda e entenda os motivos pelos quais você deve começar a pensar sobre isso.</p>
+      </div>
+      <div class="chapter glass">
+        <h3>Aprenda o que é a ideia de P2P</h3>
+        <p>A filosofia bitcoiner que extingue a necessidade de intermediários.</p>
+      </div>
+      <div class="chapter glass">
+        <h3>Aprenda a abrir uma conta de forma simples e rápida na plataforma BIPA</h3>
+        <p>Uma plataforma simples e intuitiva feita para o brasileiro que tem uma vida corrida.</p>
+      </div>
+      <div class="chapter glass">
+        <h3>Aprenda a comprar seus primeiros SATOSHIS</h3>
+        <p>Como comprar com PIX os seus Bitcoins.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="testimonials">
+    <h2 class="section-title">O Que Dizem os novos Cypherpunks</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial glass">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Marina Fonseca">
+        <div class="testimonial-content">
+          <p>"Finalmente entendi Bitcoin de verdade. Comprei meu primeiro satoshi na mesma semana pela BIPA!"</p>
+          <p class="testimonial-author">— Marina Fonseca</p>
+        </div>
+      </div>
+      <div class="testimonial glass">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="João Aguiar">
+        <div class="testimonial-content">
+          <p>"Nunca pensei que fosse tão fácil e interessante aprender sobre Bitcoin. Esse ebook vale 10x o preço."</p>
+          <p class="testimonial-author">— João Aguiar</p>
+        </div>
+      </div>
+      <div class="testimonial glass">
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Roberto Faguntes">
+        <div class="testimonial-content">
+          <p>"Melhor explicação que já vi. Simples, direto e sem papo furado."</p>
+          <p class="testimonial-author">— Roberto Faguntes</p>
+        </div>
+      </div>
+      <div class="testimonial glass">
+        <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Jana">
+        <div class="testimonial-content">
+          <p>"Aprendi de forma bem objetiva. Gostei bastante, recomendo essa leitura para todo iniciante."</p>
+          <p class="testimonial-author">— Jana</p>
+        </div>
+      </div>
+      <div class="testimonial glass">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Robertinha">
+        <div class="testimonial-content">
+          <p>"Aprendi mais com um ebook de 20 páginas do que em 1 ano de YouTube. Obrigada!"</p>
+          <p class="testimonial-author">— Robertinha</p>
+        </div>
+      </div>
+      <div class="testimonial glass">
+        <img src="https://randomuser.me/api/portraits/men/86.jpg" alt="Arthur Simmon">
+        <div class="testimonial-content">
+          <p>"Anarcocapitalismo na prática. Esse é o futuro."</p>
+          <p class="testimonial-author">— Arthur Simmon</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIÇÕES -->
+  <section class="editions" id="edicoes">
+    <h2 class="section-title">Escolha Sua Edição</h2>
+    
+    <div class="edition-cards">
+      <!-- EDIÇÃO BÁSICA -->
+      <div class="edition-card edition-basic glass">
+        <h3 class="edition-title">EDIÇÃO BÁSICA</h3>
+        <div class="edition-price">R$49,90</div>
+        <div class="edition-old">De R$199,90</div>
+        <ul class="edition-features">
+          <li>✅ Ebook completo (PDF) com acesso VITALÍCIO</li>
+          <li>✅ Bitcoin Whitepaper Traduzido para português versão infográfica em português brasileiro</li>
+          <li>❌ Sem Bônus</li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+          <li>  </li>
+        </ul>
+        <a href="https://pay.kiwify.com.br/00pTSem" class="edition-cta">COMPRAR AGORA</a>
+      </div>
+
+      <!-- EDIÇÃO PREMIUM -->
+      <div class="edition-card edition-premium glass">
+        <h3 class="edition-title">EDIÇÃO PREMIUM</h3>
+        <div class="edition-price">R$69,90</div>
+        <div class="edition-old">De R$249,90</div>
+        <ul class="edition-features">
+          <li>✅ Todos os pontos positivos do modelo básico</li>
+          <li>✅ BÔNUS 2 PodCasts exclusivos e acesso VITALÍCIO</li>
+          <li>✅ BÔNUS EXTRA Convite exclusivo para abrir conta na BIPA</li>
+          <li>❌ DISPONIBILIDADE DE CONVITES E SEUS BENEFÍCIOS SÓ ENQUANTO A PROMOÇÃO DA BIPA ESTIVER VIGENTE</li>
+          <li>❌ CONVITES LIMITADOS AOS 40 PRIMEIROS COMPRADORES</li>
+          <li>❌ PREMIAÇÃO VALIDA SOMENTE PARA O PRIMEIRO MÊS DE USO COM APORTE MÍNIMO DE R$100,00 NO PRIMEIRO DEPÓSITO</li>
+        </ul>
+        <a href="https://pay.kiwify.com.br/43EGCQh" class="edition-cta">QUERO ESTA OPORTUNIDADE!</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2 class="section-title">Dúvidas Frequentes</h2>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Preciso de conhecimento técnico?</span> <span>▼</span>
+      </div>
+      <div class="faq-answer">Não. O E-BOOK É FOCADO JUSTAMENTE EM QUEM NÂO TEM O MÍNIMO DE CONHECIMENTO EM BITCOIN!.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Como recebo o ebook?</span> <span>▼</span>
+      </div>
+      <div class="faq-answer">Link por email após o pagamento ser processado. Acesso para área de membros e lá você encontra seu E-BOOK EM PDF.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Tem garantia?</span> <span>▼</span>
+      </div>
+      <div class="faq-answer">7 dias para reembolso total. Sem perguntas.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Para abrir minha conta na BIPA preciso do convite ofertado pela versão Premium?</span> <span>▼</span>
+      </div>
+      <div class="faq-answer">Não, não precisa! Você pode abrir sua conta normalmente e com muita facilidade, apenas não terá os benefícios que o código de acesso proporciona.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Quais benefícios o código do convite BIPA me proporciona?</span> <span>▼</span>
+      </div>
+      <div class="faq-answer">Usando o código de acesso, em seu <strong>PRIMEIRO</strong> mês após a abertura da sua conta, o seu <strong>PRIMEIRO</strong> aporte sendo de no <strong>MÍNIMO R$100,00</strong> a plataforma BIPA <strong>PODE</strong> te premiar com um presente <strong>SURPRESA</strong>. <strong>OBS: A PROMOÇÃO do benefício é ofertada unica e EXCLUSIVAMENTE PELA BIPA e qualquer problema deve ser feito contato com a central de atenimento da plataforma!</strong>.</div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final-cta">
+    <h2 style="font-size: 3.5rem; margin-bottom: 1rem; font-family: 'Orbitron', sans-serif;">
+      O SEU PRIMEIRO PASSO RUMO À LIBERDADE FINANCEIRA.
+    </h2>
+    <p style="font-size: 1.5rem; margin-bottom: 2rem; font-weight: 700;">
+      De R$199,90 por apenas <strong>R$49,90</strong> (ou R$69,90 com +2 Bônus)
+    </p>
+    
+    <a href="#edicoes" class="cta-button" style="font-size: 1.6rem; padding: 1.5rem 4rem; background: var(--btc-black); color: var(--btc-yellow);">
+      ESCOLHER MINHA EDIÇÃO
+    </a>
+    
+    <p style="margin-top: 2rem; font-size: 1.1rem; font-weight: 700;">
+      <span>🔒 Pagamento com Checkout Seguro</span> • 
+      <span>⚡ Acesso Imediato</span> • 
+      <span>🛡️ Garantia de 7 Dias</span>
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Bitcoin Simplificado. Todos os direitos reservados.</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="#">Política de Privacidade</a> • 
+      <a href="#">Termos de Uso</a> • 
+      <a href="#">Contato</a>
+    </p>
+  </footer>
+
+  <script>
+    // FAQ Toggle
+    function toggleFaq(el) {
+      const answer = el.nextElementSibling;
+      const icon = el.querySelector('span:last-child');
+      answer.classList.toggle('active');
+      icon.textContent = answer.classList.contains('active') ? '▲' : '▼';
+    }
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
